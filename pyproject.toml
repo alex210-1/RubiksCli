@@ -1,0 +1,10 @@
+[project]
+name = "rubikscli"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "cube-solver>=1.1.4",
+    "pyserial>=3.5",
+]

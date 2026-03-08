@@ -1,0 +1,8 @@
+{
+    "SolveSpeed": 1000,
+    "ScrambleSpeed": 500,
+    "IdleSpeed": 100,
+    "ScrambleMoves": 20,
+    "IdleDelay": 10,
+    "AfterSolveDelay": 20
+}
