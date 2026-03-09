@@ -8,3 +8,4 @@ All consecutive moves along an axis get combined.
 Character string, terminated by '!'.
 
 ### Cubestate Format
+See https://cube-solver.readthedocs.io/en/latest/cube_solver.html

@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Solver-Tables
+tables/
+
+# Cubestate
+cube.state
