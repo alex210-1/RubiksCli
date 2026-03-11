@@ -5,7 +5,7 @@ import signal
 
 def main():
     solver.setup()
-    # transmitter.setup()
+    transmitter.setup()
     
     signal.signal(signal.SIGINT, sigint_handler)
 
@@ -22,14 +22,15 @@ def command_loop():
 
             parts = line.split(" ", maxsplit=1)
             cmd = parts[0]
+            args = parts[1] if len(parts) > 1 else None
 
             match cmd.lower():
                 case "help":
                     print_help()
                 case "load":
-                    solver.load_string(parts[1])
+                    solver.load_string(args)
                 case "scramble":
-                    solver.scramble()
+                    solver.scramble(args)
                 case "solve":
                     solver.solve()
                 case "display":

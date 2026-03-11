@@ -40,12 +40,13 @@ def save_file():
         f.write(CubeState.__repr__())
 
 
-def scramble():
+def scramble(args: str | None):
     print("Scrambling...")
-    moves = Maneuver.random(length=Config['ScrambleMoves'])
-
+    N = Config['ScrambleMoves'] if args is None else int(args)
+        
+    moves = Maneuver.random(N)
     CubeState.apply_maneuver(moves)
-    transmitter.transmit(moves)
+    transmitter.execute(moves)
 
 
 def solve():
@@ -56,7 +57,7 @@ def solve():
     print("Executing...")
 
     CubeState.apply_maneuver(solution)
-    transmitter.transmit(solution)
+    transmitter.execute(solution)
 
 
 def idle():
@@ -75,7 +76,7 @@ def _idle_worker(stop_event: threading.Event):
     while not stop_event.is_set():
         move = Maneuver.random(length=1)
         CubeState.apply_maneuver(move)
-        transmitter.transmit(move)
+        transmitter.execute(move)
 
         if stop_event.wait(timeout=interval):
             break
