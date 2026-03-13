@@ -50,13 +50,9 @@ def setup():
 
 
 def execute(maneuver: Maneuver):
-
     # translate cube-solver notation to serial format
     moves = [MoveMap[move] for move in maneuver.moves]
     moveStr = "".join(moves) + '!\n'
-    print("Serial:", moveStr)
+    print("Sent:", moveStr, end='')
 
     SerialPort.write(moveStr.encode())
-
-    # TODO calc actual time
-    # sleep(1)

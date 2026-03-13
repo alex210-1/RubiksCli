@@ -3,7 +3,7 @@
     "ScrambleSpeed": 500,
     "IdleSpeed": 100,
     "ScrambleMoves": 20,
-    "IdleInterval": 10,
+    "IdleInterval": 5,
     "AfterSolveDelay": 20,
     "DisplayColor": true,
     "SerialPort": "/dev/ttyUSB0",

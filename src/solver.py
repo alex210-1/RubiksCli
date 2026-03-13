@@ -60,18 +60,12 @@ def solve():
     transmitter.execute(solution)
 
 
-def idle():
+def idle(args: str | None):
+    interval = Config["IdleInterval"] if args is None else float(args)
+
     stop_event = threading.Event()
-    worker = threading.Thread(target=_idle_worker, daemon=True, args=(stop_event,))
-    worker.start()
-
-    input("Idling... Press Enter to stop\n")
-    stop_event.set()
-    worker.join()
-
-
-def _idle_worker(stop_event: threading.Event):
-    interval = Config["IdleInterval"]
+    waiter = threading.Thread(target=_idle_worker, daemon=True, args=(stop_event,))
+    waiter.start()
 
     while not stop_event.is_set():
         move = Maneuver.random(length=1)
@@ -80,6 +74,13 @@ def _idle_worker(stop_event: threading.Event):
 
         if stop_event.wait(timeout=interval):
             break
+
+    waiter.join()
+
+
+def _idle_worker(stop_event: threading.Event):
+    input("Idling... Press Enter to stop\n")
+    stop_event.set()
 
 
 def display():

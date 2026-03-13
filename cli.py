@@ -61,13 +61,13 @@ def print_help():
         Use this for initial setup or after a failure.
         Use the Java-Gui to enter the cube state and generate this string.
     
-    ➤ scramble
-        Applies a series of random moves.
+    ➤ scramble [N]
+        Applies a series of [N] random moves.
     
     ➤ solve
         Solves the cube. 
 
-    ➤ idle
+    ➤ idle [interval seconds]
         Activates idle mode. Slowly performs random moves.
     
     ➤ display
